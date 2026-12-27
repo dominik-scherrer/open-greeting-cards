@@ -86,7 +86,7 @@ Four ways to fill it; choosing one replaces the last (ADR-0030, ADR-0032):
 - **The motif** of the occasion with the recipient's name. The default.
 - **Text**, set large, with the name below it.
 - **Any picture**: a stock image, a photo, your own drawing. PNG, JPEG, WebP or a
-  static SVG, in portrait format, 3:4 or a little narrower. Claude can write the SVG.
+  static SVG, in portrait format, 3:4 or a little narrower. Your AI agent can write the SVG.
 - **A painted one** from an image model: describe the scene, add lettering, and
   optionally a photo of the person to draw. Needs `OPENROUTER_API_KEY`, takes ten
   seconds or so and costs around five US cents. Check the lettering, models misspell.
@@ -95,22 +95,33 @@ A picture fills the whole front, on the page and in the PDF; the name is then on
 on the envelope. For a painted one, the description, lettering and photo go to
 OpenRouter; the photo is deleted from the server when the card is published.
 
-## Writing cards from Claude
+## Writing cards from an AI agent
 
-The server speaks MCP at `/mcp` (ADR-0031). Claude can create, edit, draw, publish
-and unpublish cards. It cannot delete them.
+The server speaks MCP at `/mcp` (ADR-0031), so you can write cards in a chat with your
+AI agent. It can create, edit, draw, publish and unpublish cards. It cannot delete them.
 
-- **claude.ai**, desktop and mobile: Settings → Connectors → Add custom connector,
-  with `https://cards.example.ch/mcp`.
+With `https://cards.example.ch/mcp` as the address:
+
+- **Codex**: `codex mcp add cards --url https://cards.example.ch/mcp`, then
+  `codex mcp login cards`.
 - **Claude Code**: `claude mcp add --transport http cards https://cards.example.ch/mcp`,
   then `/mcp` to sign in.
+- **claude.ai**, desktop and mobile: Settings → Connectors → Add custom connector.
+- **Agents that only start local MCP servers**: use
+  [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge, with the command
+  `npx -y mcp-remote https://cards.example.ch/mcp`.
 
-Either way you approve it once with the admin password. Changing `GC_PASSWORD`
+Any other MCP client should work too if it supports Streamable HTTP and its OAuth sign-in
+returns to your own computer (`localhost`). Of the agents that run in the browser, only
+claude.ai is allowed so far. To let another one in, add its callback address to
+`CALLBACKS` in `lib/oauth.js`.
+
+You approve each agent once with the admin password. Changing `GC_PASSWORD`
 disconnects everything.
 
 Under **Writing style** in the admin you can set several named tones, say one for
 family and one for work. Each has a description, instructions and one or two of your
-own Swiss German messages, which show Claude your dialect and spelling. Claude reads
+own Swiss German messages, which show the agent your dialect and spelling. It reads
 them before it drafts, uses the tone you name or the one that fits, and offers a few
 versions to choose from (ADR-0034, ADR-0035). They are kept in
 `$GC_DATA/writing-style.json`.
@@ -194,7 +205,7 @@ lib/cards.js      the card model — where cards live, what makes one valid
 lib/pdf.js        the keepsake render (Chromium, at publish time)
 lib/auth.js       the admin password, the session, signed tokens
 lib/actions.js    what can be done to a card, shared by the admin and MCP
-lib/style.js      the tones Claude drafts in
+lib/style.js      the tones an agent drafts in
 lib/draw.js       drawing a front through OpenRouter
 lib/mcp.js        the MCP tools
 lib/oauth.js      the sign-in in front of them

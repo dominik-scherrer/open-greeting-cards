@@ -1448,3 +1448,38 @@ Harder: the name is visible before the card is opened, also to whoever reads ove
 ## References
 
 - ADR-0002, ADR-0014, ADR-0033, ADR-0037, ADR-0041
+
+---
+
+# ADR-0044: More agents than Claude may sign in
+
+**Status:** accepted in the build
+**Date:** 2026-12-27
+
+Widens the list of callbacks in ADR-0031. The rest of ADR-0031 stands.
+
+## Context
+
+The tools never depended on Claude, but the sign-in did: a code was only sent to Claude or to a loopback address. ChatGPT and Cursor's web agents were refused. So was VS Code, although it signs in over loopback, because it also registers web addresses and one unknown address refused them all.
+
+## Decision
+
+The list in `lib/oauth.js` now also holds **ChatGPT and Cursor**. A registration keeps the addresses that are on the list, **drops the others**, and fails only if none is left.
+
+`https://vscode.dev/redirect` stays off the list. The approval page asks the sender to allow only what they have just started.
+
+## Rationale
+
+Open registration is safe only while a code cannot reach a stranger (ADR-0031). Named addresses of known agents keep that. A page that forwards the code elsewhere does not, and VS Code on the desktop does not need it.
+
+Rejected: accepting any address (anyone could then send the sender a plausible approval link and collect the code).
+
+## Consequences
+
+Easier: Codex, ChatGPT, Cursor, VS Code and Claude use the same address and the same password.
+
+Harder: the addresses belong to other companies, who may change them. VS Code in the browser cannot sign in.
+
+## References
+
+- ADR-0028, ADR-0031

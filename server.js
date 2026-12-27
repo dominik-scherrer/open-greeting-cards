@@ -176,7 +176,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/robots.txt') return text(res, 200, 'User-agent: *\nDisallow: /\n');
     if (p === '/') return text(res, 200, LANDING, TYPES['.html']);
 
-    // ============================================================ claude
+    // ============================================================ agents
     if (await oauth.handle(req, res, p, url, { json, text, body, base: baseUrl(req) })) return;
 
     if (p === '/mcp') {
@@ -198,7 +198,7 @@ const server = http.createServer(async (req, res) => {
     if (mUp) {
       const t = auth.unseal('upload', mUp[1]);
       const card = t && cardById(t.id);
-      if (!card) return text(res, 404, oauth.shell('<h1>This upload link has expired.</h1><p>Ask Claude for a new one.</p>'), TYPES['.html']);
+      if (!card) return text(res, 404, oauth.shell('<h1>This upload link has expired.</h1><p>Ask your AI agent for a new one.</p>'), TYPES['.html']);
       if (req.method === 'POST') {
         await setImage[t.kind](card, await body(req));
         return json(res, 200, { ok: true });
@@ -377,7 +377,7 @@ const uploadPage = (card, kind) => oauth.shell(`
     go.disabled = true; note.textContent = 'Uploading…';
     try {
       const r = await fetch(location.href, { method: 'POST', body: document.getElementById('file').files[0] });
-      note.textContent = r.ok ? 'Done. You can go back to Claude.'
+      note.textContent = r.ok ? 'Done. You can go back to the chat.'
         : (await r.json().catch(() => ({}))).error || 'That did not work.';
     } catch { note.textContent = 'That did not work.'; }
     go.disabled = false;

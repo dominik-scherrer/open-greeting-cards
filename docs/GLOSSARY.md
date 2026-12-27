@@ -11,7 +11,7 @@ Status 2026-09-12. Terms as used in the design interview. *Proposed* = used by C
 | **Front picture** | An optional image (stock, uploaded, generated, or a static SVG) that fills the Front; the name is then on the Envelope (ADR-0030, ADR-0032). | built |
 | **Front text** | Optional words that take the Motif's place on the Front, above the name (ADR-0032). | built |
 | **Portrait** | A photo a generated Front picture is drawn from. Working material: never served, deleted when the Card is Published (ADR-0030). | built |
-| **Tone** | A named way of writing: a description, instructions and up to two example messages in Swiss German. The Sender keeps several in the Admin under Writing style; Claude reads them over MCP before it drafts a message (ADR-0034, ADR-0035). | built |
+| **Tone** | A named way of writing: a description, instructions and up to two example messages in Swiss German. The Sender keeps several in the Admin under Writing style; an agent reads them over MCP before it drafts a message (ADR-0034, ADR-0035). | built |
 | **Sender** | The person who creates and sends a Card. In this project: Dominik only (ADR-0001). | confirmed |
 | **Recipient** | The person a Card is addressed to. Opens it on a phone or computer via a link (ADR-0002). Never installs anything, has no account. | confirmed |
 | **Face** | One of the three visual surfaces of a Card: Envelope, Front, Inside (ADR-0010). Each Reveal moves from one Face to the next. | proposed |

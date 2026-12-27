@@ -107,14 +107,17 @@ With `https://cards.example.ch/mcp` as the address:
 - **Claude Code**: `claude mcp add --transport http cards https://cards.example.ch/mcp`,
   then `/mcp` to sign in.
 - **claude.ai**, desktop and mobile: Settings → Connectors → Add custom connector.
+- **ChatGPT**, **Cursor** and **VS Code**: add it as a remote MCP server (HTTP) in their
+  settings, and sign in when asked.
 - **Agents that only start local MCP servers**: use
   [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge, with the command
   `npx -y mcp-remote https://cards.example.ch/mcp`.
 
 Any other MCP client should work too if it supports Streamable HTTP and its OAuth sign-in
-returns to your own computer (`localhost`). Of the agents that run in the browser, only
-claude.ai is allowed so far. To let another one in, add its callback address to
-`CALLBACKS` in `lib/oauth.js`.
+returns to your own computer (`localhost`). Agents that run in the browser have to be on
+the list: so far claude.ai, ChatGPT and Cursor (ADR-0044). To let another one in, add its
+callback address to `CALLBACKS` in `lib/oauth.js`. VS Code works on the desktop, not in
+the browser.
 
 You approve each agent once with the admin password. Changing `GC_PASSWORD`
 disconnects everything.

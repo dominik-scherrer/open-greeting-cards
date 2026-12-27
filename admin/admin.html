@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1>Cards</h1>
+  <span class="saved" id="saved" aria-live="polite"></span>
+  <button class="btn btn-ghost" id="styleOpen" type="button">Writing style</button>
+  <button class="btn btn-ghost" id="signout" type="button">Sign out</button>
+</header>
+
+<main class="grid">
+
+  <nav class="list" aria-label="Your cards">
+    <div class="list-top">
+      <button class="btn btn-ghost btn-new" id="newCard" type="button">+ New card</button>
+      <input id="find" type="search" placeholder="Find a name" aria-label="Find a card by name" autocomplete="off" hidden>
+    </div>
+    <div id="cardList"></div>
+    <p class="list-none" id="findNone" role="status" hidden>No card with that name.</p>
+  </nav>
+
+  <section class="form" id="form" hidden>
+    <div class="field">
+      <label class="lbl" for="f-to">To</label>
+      <input id="f-to" type="text" autocomplete="off">
+      <label class="check"><input id="f-shared" type="checkbox"> One card for everyone, no name needed</label>
+    </div>
+
+    <fieldset class="field">
+      <legend class="lbl">Occasion</legend>
+      <div class="seg" id="f-occasion" role="radiogroup"></div>
+    </fieldset>
+
+    <label class="field field-grow">
+      <span class="lbl">Message</span>
+      <textarea id="f-message" rows="10" placeholder="Write the card here. Blank lines become paragraphs."></textarea>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span class="lbl">Signed</span>
+        <input id="f-signature" type="text" autocomplete="off" placeholder="— Dominik">
+      </label>
+      <label class="field field-sm">
+        <span class="lbl">Date</span>
+        <input id="f-created" type="date">
+      </label>
+    </div>
+
+    <div class="field">
+      <span class="lbl">Front</span>
+      <div class="drop" id="frontDrop">
+        <p class="drop-now" id="frontName"></p>
+        <p class="drop-hint">drop a PNG, JPEG, WebP or SVG here, or
+          <button class="linkbtn" id="frontPick" type="button">choose a file</button><span id="frontRemoveWrap" hidden>
+          · <button class="linkbtn" id="frontRemove" type="button">use the motif instead</button></span></p>
+        <input type="file" id="frontFile" accept=".png,.jpg,.jpeg,.webp,.svg" hidden>
+      </div>
+      <details class="paste draw">
+        <summary>just text</summary>
+        <textarea id="f-frontText" rows="2" aria-label="Text on the front" placeholder="Schöni Wiehnachte"></textarea>
+        <button class="btn btn-ghost" id="useText" type="button">Use this text</button>
+      </details>
+      <details class="paste draw" id="drawBox" hidden>
+        <summary>paint one with an image model</summary>
+        <textarea id="d-scene" rows="3" aria-label="Scene" placeholder="The scene: snowy Zürich from the Limmat, me on a bridge in a patterned jumper and a bobble hat"></textarea>
+        <input id="d-title" type="text" autocomplete="off" aria-label="Large lettering" placeholder="Large lettering: Schöni Wiehnachte">
+        <input id="d-footer" type="text" autocomplete="off" aria-label="Small lettering" placeholder="Small lettering: &amp; es guets nöis">
+        <p class="note"><span id="portraitState"></span>
+          <button class="linkbtn" id="portraitPick" type="button"></button></p>
+        <input type="file" id="portraitFile" accept=".png,.jpg,.jpeg,.webp" hidden>
+        <button class="btn btn-ghost" id="draw" type="button">Draw the front</button>
+        <p class="note" id="drawNote"></p>
+      </details>
+    </div>
+
+    <div class="field">
+      <span class="lbl">Inside picture</span>
+      <div class="drop" id="drop">
+        <p class="drop-now" id="assetName">no picture yet</p>
+        <p class="drop-hint">drop an SVG, PNG or Lottie <code>.json</code> here, or
+          <button class="linkbtn" id="pick" type="button">choose a file</button></p>
+        <input type="file" id="file" accept=".svg,.png,.jpg,.jpeg,.json" hidden>
+      </div>
+
+      <div class="lib">
+        <div class="lib-head">
+          <span class="lib-title">or start from a default</span>
+          <button class="linkbtn" id="libAll" type="button" aria-pressed="false">show all</button>
+        </div>
+        <div class="lib-grid" id="libGrid"></div>
+        <label class="check" id="rotateWrap" hidden><input id="f-rotate" type="checkbox">
+          <span>Show a different one at every opening, and print the one that was shown.</span></label>
+      </div>
+
+      <details class="paste">
+        <summary>paste SVG from an LLM</summary>
+        <textarea id="f-svg" rows="4" placeholder="&lt;svg viewBox=&quot;0 0 200 200&quot;&gt;…&lt;/svg&gt;"></textarea>
+        <button class="btn btn-ghost" id="useSvg" type="button">Use this picture</button>
+        <p class="note" id="svgNote"></p>
+      </details>
+    </div>
+
+    <p class="problems" id="problems"></p>
+
+    <div class="send" id="send">
+      <div class="send-head">
+        <span class="pill" id="state">Draft</span>
+        <span class="send-note" id="sendNote">Not reachable yet.</span>
+      </div>
+      <div class="send-row">
+        <button class="btn" id="publish" type="button">Publish</button>
+        <a class="btn" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>Send with WhatsApp</a>
+        <button class="btn btn-ghost" id="unpublish" type="button" hidden>Unpublish</button>
+        <button class="btn btn-ghost" id="del" type="button">Delete</button>
+      </div>
+      <div class="link-row" id="linkRow" hidden>
+        <input id="link" type="text" readonly aria-label="The card's link">
+        <button class="btn btn-ghost" id="copy" type="button">Copy</button>
+      </div>
+      <p class="opens" id="opens" hidden><span id="opensText"></span>
+        <button class="linkbtn" id="opensReset" type="button">reset</button></p>
+    </div>
+  </section>
+
+  <section class="preview">
+    <div class="preview-bar">
+      <span class="lbl">Live preview</span>
+      <button class="btn btn-ghost" id="replay" type="button">Play the ceremony</button>
+      <button class="btn btn-ghost" id="reopen" type="button">Show the inside</button>
+    </div>
+    <iframe id="frame" title="The card as the recipient sees it"></iframe>
+  </section>
+
+</main>
+
+<dialog class="sheet" id="style" aria-labelledby="styleTitle">
+  <form id="styleForm" class="style-form">
+    <h2 id="styleTitle">Writing style</h2>
+    <p class="note">Claude reads these before it drafts a message. It picks the tone that fits, or the one you name.</p>
+    <div class="seg" id="toneTabs" role="group" aria-label="Tones"></div>
+    <label class="field"><span class="lbl">Name</span>
+      <input id="s-name" type="text" autocomplete="off" maxlength="60" placeholder="Family"></label>
+    <label class="field"><span class="lbl">How it sounds</span>
+      <input id="s-tone" type="text" autocomplete="off" maxlength="4000" placeholder="warm, a bit cheeky, never sentimental"></label>
+    <label class="field"><span class="lbl">Instructions</span>
+      <textarea id="s-instructions" rows="4" maxlength="4000" placeholder="Swiss German, first names. At most six lines. No rhymes."></textarea></label>
+    <label class="field"><span class="lbl">Example in Swiss German</span>
+      <textarea id="s-ex1" rows="4" maxlength="4000" placeholder="A message you wrote yourself. Claude picks up your dialect and spelling from it."></textarea></label>
+    <label class="field"><span class="lbl">Second example</span>
+      <textarea id="s-ex2" rows="4" maxlength="4000"></textarea></label>
+    <p class="note bad" id="styleNote" role="alert"></p>
+    <div class="send-row">
+      <button class="btn" type="submit">Save</button>
+      <button class="btn btn-ghost" id="styleCancel" type="button">Cancel</button>
+      <button class="btn btn-ghost btn-remove" id="toneRemove" type="button">Remove this tone</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+/* Greeting Cards — engine
+   Geometry is in design units (1 unit ~= 1 mm of a real A5 card).
+   Card 148x210, envelope 162x224. Everything is scaled to fit by .fit. */
+
+:root {
+  --paper:      #faf6ef;
+  --paper-2:    #f1e9dc;
+  --paper-edge: #e2d6c3;
+  --ink:        #2c2723;
+  --ink-soft:   #6d635a;
+  --accent:     #b4472f;
+  --table:      #1d1a17;
+  --table-2:    #2a2521;
+  --ui:         #f4efe7;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[data-occasion="christmas"] { --accent: #b03a2e; }
+[data-occasion="birthday"]  { --accent: #c76a1f; }
+[data-occasion="newyear"]   { --accent: #9a7b28; }
+[data-occasion="generic"]   { --accent: #4f7a63; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--table);
+  color: var(--ui);
+  font-family: var(--sans);
+  overscroll-behavior: none;
+}
+body {
+  background:
+    radial-gradient(120% 90% at 50% 8%, var(--table-2) 0%, var(--table) 62%);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* ---------------------------------------------------------------- stage */
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  perspective: 1700px;
+  perspective-origin: 50% 44%;
+  touch-action: none;               /* we own the gestures */
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.stage.is-busy { cursor: default; }
+.stage.is-open { cursor: default; }
+.stage[hidden] { display: none; }
+
+.fit {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: scale(1);
+}
+.scene {
+  position: absolute;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);       /* address side up; engine.js turns it over */
+}
+
+/* children of .scene are placed around its centre point (0,0) */
+.layer { position: absolute; }
+
+/* ------------------------------------------------------------- envelope */
+
+.env-back {
+  left: -81px; top: -112px; width: 162px; height: 224px;
+  transform: translateZ(0px);
+}
+.env-pocket {
+  left: -81px; top: -112px; width: 162px; height: 224px;
+  transform: translateZ(10px);
+  pointer-events: none;
+}
+.env-flap {
+  left: -81px; top: -112px; width: 162px; height: 224px;
+  transform-style: preserve-3d;
+  transform: translateZ(12px);
+  pointer-events: none;
+}
+.env-flap-rot {
+  position: absolute; inset: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(0deg);
+}
+.env-back svg, .env-pocket svg, .env-flap svg { display: block; width: 100%; height: 100%; }
+
+/* the address side: the back of the scene, so it faces us while that is turned */
+.env-front {
+  left: -81px; top: -112px; width: 162px; height: 224px;
+  transform: translateZ(-1px) rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+.env-front > svg:first-child { display: block; width: 100%; height: 100%; }
+.env-stamp {
+  position: absolute; top: 12px; right: 12px;
+  width: 34px; height: 41px; padding: 2.5px;
+  /* perforated edge: a row of holes bitten out of each side */
+  --hole: radial-gradient(circle at center, #0000 1.1px, #000 1.3px);
+  background: #fffdf8;
+  -webkit-mask: var(--hole) -1.7px -1.7px / 3.4px 3.4px, linear-gradient(#000 0 0) center / calc(100% - 3.4px) calc(100% - 3.4px) no-repeat;
+  mask: var(--hole) -1.7px -1.7px / 3.4px 3.4px, linear-gradient(#000 0 0) center / calc(100% - 3.4px) calc(100% - 3.4px) no-repeat;
+}
+.env-stamp-in {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  border: .5px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fffdf8);
+}
+.env-stamp .motif { width: 27px; height: 27px; }
+.env-postmark {
+  position: absolute; top: 24px; right: 27px; width: 62px;
+  fill: none; stroke: var(--ink); stroke-width: .8; opacity: .38;
+  transform: rotate(-7deg);
+}
+.env-to {
+  position: absolute; left: 14px; right: 14px; top: 92px; height: 84px;
+  display: flex; align-items: center; justify-content: center;
+}
+.env-name {
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; line-height: 1.25; text-align: center; text-wrap: balance;
+  color: var(--ink); overflow-wrap: anywhere;
+}
+
+.env-paper  { fill: var(--paper-2); }
+.env-paper2 { fill: #ece2d2; }
+.env-line   { fill: none; stroke: var(--paper-edge); stroke-width: 1; }
+.env-seal    { fill: var(--accent); }
+.env-seal-in { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 1; }
+
+/* ----------------------------------------------------------------- card */
+
+.cardwrap {
+  left: -74px; top: -105px; width: 148px; height: 210px;
+  transform-style: preserve-3d;
+  transform: translateZ(4px);
+}
+.card {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+.leaf {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+.leaf-f {
+  transform-origin: left center;
+  transform: translateZ(0.6px) rotateY(0deg);
+  cursor: grab;
+}
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06) inset;
+}
+.face-front        { transform: rotateY(0deg)   translateZ(0.3px); }
+.face-inside-left  { transform: rotateY(180deg) translateZ(0.3px); }
+.face-inside-right { transform: rotateY(0deg)   translateZ(0px);  }
+.face-back         { transform: rotateY(180deg) translateZ(0px);  }
+
+/* paper grain + edge */
+.face::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,.5), rgba(0,0,0,.03) 60%);
+  mix-blend-mode: multiply;
+  opacity: .5;
+}
+.leaf-f .face-front  { box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+.leaf-b .face-inside-right { box-shadow: -6px 0 18px -8px rgba(0,0,0,.28) inset; }
+.leaf-f .face-inside-left  { box-shadow: 6px 0 18px -8px rgba(0,0,0,.28) inset; }
+
+/* ------------------------------------------------------- face contents */
+
+.front-inner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  padding: 14px 12px 18px;
+  color: var(--ink);
+}
+.front-rule {
+  width: 34px; height: 0; border-top: 1px solid var(--paper-edge);
+}
+.motif { width: 96px; height: 96px; color: var(--ink); }
+.front-to {
+  font-family: var(--serif);
+  font-size: 6.4px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.front-name {
+  font-family: var(--serif);
+  font-size: 13px; line-height: 1.15; text-align: center;
+  color: var(--ink); text-wrap: balance;
+}
+.front-occ {
+  position: absolute; left: 0; right: 0; bottom: 11px;
+  text-align: center;
+  font-family: var(--serif); font-style: italic;
+  font-size: 6.6px; color: var(--accent);
+}
+
+/* text takes the motif's place (ADR-0032) */
+.front-text {
+  display: none;
+  font-family: var(--serif); font-size: 21px; line-height: 1.2;
+  text-align: center; white-space: pre-line; overflow-wrap: anywhere;
+  color: var(--accent); margin-bottom: 8px; max-width: 100%;
+}
+[data-front="text"] .front-text { display: block; }
+[data-front="text"] .front-inner .motif, [data-front="text"] .front-occ { display: none; }
+
+/* a picture takes the whole Front; the name is then only on the envelope (ADR-0030) */
+.front-drawing {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  -webkit-user-drag: none;
+}
+[data-front="drawing"] .front-inner,
+[data-front="drawing"] .front-occ { display: none; }
+
+.inside-art {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
+  color: var(--ink);
+}
+.inside-art svg, .inside-art img, .inside-art .lottie {
+  display: block;
+  max-width: 100%; max-height: 100%;
+  width: 100%; height: auto;
+}
+
+.inside-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 18px 16px;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+/* Message and signature stand together in the middle of the page. Auto margins rather
+   than justify-content: a message too long for the page then still starts at its top. */
+.msg { margin-top: auto; font-size: calc(7.6px * var(--fit, 1)); line-height: 1.62; white-space: pre-wrap; }
+.sig { margin-bottom: auto; padding-top: 10px; font-size: calc(8px * var(--fit, 1)); font-style: italic; color: var(--ink-soft); }
+
+.back-inner {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 14px;
+  font-family: var(--serif); font-size: 5.6px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--paper-edge);
+}
+
+/* ---------------------------------------------------------------- hint */
+
+.hint {
+  position: absolute;
+  left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; letter-spacing: .04em;
+  color: rgba(244,239,231,.62);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.hint.is-on { opacity: 1; }
+.hint svg { width: 15px; height: 15px; }
+.hint .arrow { animation: nudge 2.6s ease-in-out infinite; }
+@keyframes nudge {
+  0%, 68%, 100% { transform: translateY(0); opacity: .75; }
+  80%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* takes the place of the controls, which only appear once the card is open */
+.skip {
+  position: fixed; z-index: 4;
+  left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+.skip[hidden] { display: none; }
+
+/* ------------------------------------------------------- reading layout */
+
+.reading {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 22px 16px 8px;
+}
+.reading.is-on { display: block; animation: fadeup .45s ease both; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.sheet {
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  padding: 26px 24px 30px;
+  font-family: var(--serif);
+}
+.sheet .r-art {
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 22px;
+}
+.sheet .r-art svg, .sheet .r-art img, .sheet .r-art .lottie {
+  display: block; width: 100%; height: auto; max-width: 340px;
+}
+.sheet .r-rule { border: 0; border-top: 1px solid var(--paper-edge); margin: 0 0 20px; }
+.sheet .r-msg { font-size: 17px; line-height: 1.66; white-space: pre-wrap; margin: 0; }
+.sheet .r-sig { margin: 22px 0 0; font-size: 17px; font-style: italic; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------ controls */
+
+.controls {
+  position: relative;
+  z-index: 3;              /* the scaled scene overflows the stage box */
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease;
+}
+.controls.is-on { opacity: 1; visibility: visible; }
+
+.btn {
+  appearance: none;
+  font: inherit; font-size: 14px;
+  color: var(--ui);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  padding: 9px 16px;
+  display: inline-flex; align-items: center; gap: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+}
+.btn:hover { background: rgba(255,255,255,.13); }
+.btn:focus-visible { outline: 2px solid var(--ui); outline-offset: 2px; }
+.btn-primary { background: rgba(255,255,255,.14); }
+.btn svg { width: 15px; height: 15px; }
+.btn-icon { padding: 9px 11px; }
+.btn-icon.is-muted { opacity: .55; }
+
+/* the two keepsakes, opening above their button */
+.dl { position: relative; }
+.dl-menu {
+  position: absolute; left: 0; bottom: calc(100% + 8px);
+  min-width: 210px; padding: 5px;
+  background: #332d28; border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.5);
+}
+.dl-menu[hidden] { display: none; }
+.dl-menu a {
+  display: block; padding: 9px 13px; border-radius: 10px;
+  color: var(--ui); font-size: 14px; text-decoration: none;
+}
+.dl-menu a:hover { background: rgba(255,255,255,.1); }
+.dl-menu a:focus-visible { outline: 2px solid var(--ui); outline-offset: -2px; }
+.dl-menu small { display: block; margin-top: 1px; font-size: 12px; opacity: .7; }
+
+@media (max-width: 460px) {
+  .controls { gap: 7px; padding-left: 10px; padding-right: 10px; }
+  .btn { font-size: 13px; padding: 8px 12px; gap: 6px; }
+  .btn-icon { padding: 8px 10px; }
+}
+
+/* ----------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hint .arrow { animation: none; }
+  .reading.is-on { animation: none; }
+}
+
+/* --------------------------------------------------------------- print */
+
+@media print {
+  body { background: #fff; }
+  .stage, .skip, .controls, .reading { display: none !important; }
+}

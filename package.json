@@ -1,0 +1,19 @@
+{
+  "name": "greeting-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital greeting cards that feel like opening a physical one. One server: public cards, private admin.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "insides": "node tools/make-insides.js",
+    "og": "node tools/make-og.js"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "lottie-web": "^5.12.2",
+    "playwright": "^1.66.1"
+  }
+}

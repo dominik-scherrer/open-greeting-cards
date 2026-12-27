@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-occasion="{{OCCASION}}" data-front="{{FRONT_KIND}}" data-format="{{FORMAT}}">
+<head>
+<meta charset="utf-8">
+<title>{{PDF_TITLE}}</title>
+<style>
+  {{FONTS}}
+  @page { size: {{PAGE_SIZE}}; margin: 0; }
+  :root {
+    --ink: #2c2723;
+    --ink-soft: #6d635a;
+    --paper: #faf6ef;
+    --accent: #b4472f;
+    --serif: "Card Serif", Georgia, serif;
+    /* most printers leave about 5 mm blank at the edge; the panels stay clear of it */
+    --inset: 9mm;
+  }
+  [data-occasion="christmas"] { --accent: #b03a2e; }
+  [data-occasion="birthday"]  { --accent: #c76a1f; }
+  [data-occasion="newyear"]   { --accent: #9a7b28; }
+  [data-occasion="generic"]   { --accent: #4f7a63; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font-family: var(--serif); }
+
+  .page {
+    position: relative;
+    width: 297mm; height: 210mm;
+    display: flex;
+    overflow: hidden;
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+  .half {
+    width: 148.5mm; height: 210mm;
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+
+  /* the card stock: a tinted panel with a fine line just inside its edge. The
+     pictures are drawn for this tint; their white snow is invisible on white. */
+  .stock { position: absolute; inset: var(--inset); background: var(--paper); }
+  .stock::after {
+    content: ""; position: absolute; inset: 3mm;
+    border: .25mm solid var(--accent); opacity: .55;
+  }
+
+  /* --- outside, right half: the front cover --- */
+  .front > :not(.stock, .front-drawing) { position: relative; }
+  .front { padding: 20mm 22mm 24mm; }
+  .front .motif { width: 80mm; height: 80mm; color: var(--ink); display: block; }
+  .to { margin-top: 9mm; font-style: italic; font-size: 15pt; color: var(--ink-soft); }
+  .name { font-size: 31pt; line-height: 1.12; text-align: center; margin-top: 1mm;
+          text-wrap: balance; overflow-wrap: anywhere; }
+  .occ { margin-top: 11mm; text-align: center; font-style: italic; font-size: 19pt; color: var(--accent); }
+
+  /* text takes the motif's place (ADR-0032) */
+  .front-text { display: none; font-size: 44pt; line-height: 1.15; text-align: center; font-style: italic;
+                white-space: pre-line; overflow-wrap: anywhere; color: var(--accent); }
+  [data-front="text"] .front-text { display: block; }
+  [data-front="text"] .motif, [data-front="text"] .occ { display: none; }
+
+  /* a picture takes the whole cover instead (ADR-0030) */
+  .front-drawing { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  [data-front="drawing"] .front > :not(.front-drawing) { display: none; }
+
+  /* --- outside, left half: the back of the card --- */
+  .back { justify-content: flex-end; padding-bottom: 24mm; }
+  .back .motif { width: 15mm; height: 15mm; color: var(--ink-soft); display: block; }
+  .mark { margin-top: 2mm; font-style: italic; font-size: 11pt; color: var(--ink-soft); }
+  .fold-note { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center;
+               font-size: 7.5pt; color: #8b8073; }
+
+  /* --- inside spread: one sheet of stock across the fold --- */
+  .art { padding: 20mm 14mm 20mm 20mm; color: var(--ink); }
+  .art svg, .art img, .art .lottie { display: block; width: 100%; height: auto; max-height: 160mm; }
+  .art img { object-fit: contain; }
+  .text { padding: 24mm 25mm 24mm 17mm; }
+  /* the size is set to suit the length of the message, see fitText in lib/pdf.js */
+  .words { width: 100%; max-height: 100%; font-size: 19pt; }
+  .msg { line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; hanging-punctuation: first last; }
+  .sig { margin-top: 1.3em; font-size: 1.1em; font-style: italic; color: var(--accent); }
+  .sig:empty { display: none; }
+
+  /* --- the digital version (ADR-0039): the same faces, one upright page each and no
+         back. Nobody prints it, so the stock runs to the edge. Next to each other the
+         picture and the message are the open card, hence the shade at the fold. --- */
+  [data-format="digital"] .page { display: block; width: 148.5mm; height: auto; overflow: visible; break-after: auto; }
+  [data-format="digital"] .back, [data-format="digital"] .page > .stock { display: none; }
+  [data-format="digital"] .half { background: var(--paper); overflow: hidden; break-after: page; }
+  [data-format="digital"] .page:last-child .half:last-child { break-after: auto; }
+  [data-format="digital"] .front .stock { inset: 0; }
+  [data-format="digital"] .front .stock::after { inset: 7mm; }
+  [data-format="digital"] .art  { padding: 18mm; background: linear-gradient(to left,  #eee5d6, var(--paper) 12mm); }
+  [data-format="digital"] .text { padding: 22mm 20mm; background: linear-gradient(to right, #eee5d6, var(--paper) 12mm); }
+</style>
+</head>
+<body>
+
+<!-- page 1 · outside: [ back | front ] -->
+<section class="page">
+  <div class="half back">
+    {{MOTIF}}
+    <div class="mark">made for you, {{YEAR}}</div>
+    <div class="fold-note">Print double-sided, flip on the short edge, fold down the middle</div>
+  </div>
+  <div class="half front">
+    <div class="stock"></div>
+    {{FRONT_DRAWING}}
+    <div class="front-text">{{FRONT_TEXT}}</div>
+    {{MOTIF}}
+    <div class="to">for</div>
+    <div class="name">{{NAME}}</div>
+    <div class="occ">{{OCCASION_LABEL}}</div>
+  </div>
+</section>
+
+<!-- page 2 · inside: [ artwork | message ] -->
+<section class="page">
+  <div class="stock"></div>
+  <div class="half art" id="art">{{STILL}}</div>
+  <div class="half text">
+    <div class="words">
+      <div class="msg">{{MESSAGE}}</div>
+      <div class="sig">{{SIGNATURE}}</div>
+    </div>
+  </div>
+</section>
+
+{{LOTTIE_SCRIPT}}
+</body>
+</html>

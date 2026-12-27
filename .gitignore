@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.env
+
+# The cards are correspondence, not source. They live in the data volume
+# (GC_DATA) and are never committed — see ADR-0027.
+data/

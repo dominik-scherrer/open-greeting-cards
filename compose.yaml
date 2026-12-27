@@ -1,0 +1,35 @@
+# Coolify: point a new application at this repo and it will use this file.
+#
+# Set in Coolify's environment tab:
+#   GC_PASSWORD   the admin password — required, the app will not start without it
+#   GC_BASE_URL   https://cards.example.ch — link preview, and the MCP sign-in
+#   OPENROUTER_API_KEY   optional — lets the server draw card fronts
+#   GC_IMAGE_MODEL       optional — which OpenRouter image model draws them
+#
+# The volume is the cards. Back THAT up; nothing else here holds anything you
+# cannot rebuild from the repo.
+
+services:
+  cards:
+    build: .
+    restart: unless-stopped
+    environment:
+      GC_PASSWORD: ${GC_PASSWORD:?set an admin password}
+      GC_BASE_URL: ${GC_BASE_URL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GC_IMAGE_MODEL: ${GC_IMAGE_MODEL:-}
+      GC_DATA: /data
+      PORT: 8080
+    volumes:
+      - cards-data:/data
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  cards-data:

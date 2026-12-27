@@ -1,0 +1,21 @@
+<svg viewBox="0 0 148 148" xmlns="http://www.w3.org/2000/svg" class="motif" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 122 c-26 -4 -42 -24 -42 -48"/>
+    <path d="M74 122 c26 -4 42 -24 42 -48"/>
+    <path d="M32 74 c0 -6 1 -11 3 -16"/>
+    <path d="M116 74 c0 -6 -1 -11 -3 -16"/>
+    <path d="M43 96 c-6 -5 -11 -4 -15 -10 c6 -3 12 -1 15 10 Z"/>
+    <path d="M105 96 c6 -5 11 -4 15 -10 c-6 -3 -12 -1 -15 10 Z"/>
+    <path d="M38 74 c-7 -3 -12 -1 -17 -6 c5 -4 12 -4 17 6 Z"/>
+    <path d="M110 74 c7 -3 12 -1 17 -6 c-5 -4 -12 -4 -17 6 Z"/>
+    <path d="M40 56 c-6 -4 -11 -3 -14 -9 c6 -2 11 0 14 9 Z"/>
+    <path d="M108 56 c6 -4 11 -3 14 -9 c-6 -2 -11 0 -14 9 Z"/>
+    <path d="M56 112 c-6 -3 -11 -1 -16 -6 c6 -3 12 -3 16 6 Z"/>
+    <path d="M92 112 c6 -3 11 -1 16 -6 c-6 -3 -12 -3 -16 6 Z"/>
+    <path d="M74 46 v-14"/>
+  </g>
+  <g fill="var(--accent)" stroke="none">
+    <path d="M74 26 c-7 6 -12 10 -12 16 a12 12 0 0 0 24 0 c0 -6 -5 -10 -12 -16 Z"/>
+    <circle cx="74" cy="122" r="2.6"/>
+  </g>
+</svg>

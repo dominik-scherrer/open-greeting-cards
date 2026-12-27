@@ -1,0 +1,80 @@
+<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" class="gc-toast" role="img" aria-label="Two glasses meeting in a toast">
+<style>
+.gc-toast{color:#2c2723}
+.gc-toast .ln{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.gc-toast .a{fill:var(--accent,#b4472f)}
+.gc-toast .as{stroke:var(--accent,#b4472f);fill:none;stroke-linecap:round}
+.gc-toast .pale{fill:#efe6d6}
+.gc-toast .mid{fill:#ded1ba}
+
+@keyframes gcTiltL{from{transform:translateX(-76px) rotate(-18deg);opacity:0}
+  62%{opacity:1;transform:translateX(7px) rotate(5deg)}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes gcTiltR{from{transform:translateX(76px) rotate(18deg);opacity:0}
+  62%{opacity:1;transform:translateX(-7px) rotate(-5deg)}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes gcBub{from{transform:translateY(30px) scale(.3);opacity:0}30%{opacity:.75}to{transform:translateY(0) scale(1);opacity:.75}}
+@keyframes gcSpark{0%{transform:scale(0);opacity:0}45%{transform:scale(1.15);opacity:1}to{transform:scale(1);opacity:.85}}
+.gc-toast .bb{transform-box:fill-box;transform-origin:50% 50%}
+.gc-toast .sp{transform-box:fill-box;transform-origin:50% 50%}
+
+.gc-toast .left,.gc-toast .right{transform-box:fill-box;transform-origin:50% 100%}
+.gc-toast .left{animation:gcTiltL 1.1s cubic-bezier(.25,.9,.3,1) .15s both}
+.gc-toast .right{animation:gcTiltR 1.1s cubic-bezier(.25,.9,.3,1) .15s both}
+.gc-toast .spark .s0{animation:gcSpark .6s cubic-bezier(.2,1.3,.4,1) 1.2s both}
+.gc-toast .spark .s1{animation:gcSpark .6s cubic-bezier(.2,1.3,.4,1) 1.3s both}
+.gc-toast .spark .s2{animation:gcSpark .6s cubic-bezier(.2,1.3,.4,1) 1.4s both}
+.gc-toast .bb.m0{animation:gcBub 1.4s ease-out 2.18s both}
+.gc-toast .bb.m1{animation:gcBub 1.4s ease-out 2.5s both}
+.gc-toast .bb.m2{animation:gcBub 1.4s ease-out 2.16s both}
+.gc-toast .bb.m3{animation:gcBub 1.4s ease-out 2.56s both}
+.gc-toast .bb.m4{animation:gcBub 1.4s ease-out 1.94s both}
+.gc-toast .bb.m5{animation:gcBub 1.4s ease-out 2.51s both}
+.gc-toast .bb.m6{animation:gcBub 1.4s ease-out 1.79s both}
+.gc-toast .bb.m7{animation:gcBub 1.4s ease-out 2.18s both}
+.gc-toast .bb.m8{animation:gcBub 1.4s ease-out 2.28s both}
+.gc-toast .bb.m9{animation:gcBub 1.4s ease-out 2.88s both}
+.gc-toast .bb.m10{animation:gcBub 1.4s ease-out 2.53s both}
+.gc-toast .bb.m11{animation:gcBub 1.4s ease-out 1.75s both}
+.gc-toast .bb.m12{animation:gcBub 1.4s ease-out 2.06s both}
+.gc-toast .bb.m13{animation:gcBub 1.4s ease-out 2.28s both}
+.gc-toast .bb.m14{animation:gcBub 1.4s ease-out 1.67s both}
+.gc-toast .bb.m15{animation:gcBub 1.4s ease-out 1.68s both}
+.gc-toast .bb.m16{animation:gcBub 1.4s ease-out 2.82s both}
+.gc-toast .bb.m17{animation:gcBub 1.4s ease-out 2.02s both}
+.gc-toast .bb.m18{animation:gcBub 1.4s ease-out 2.63s both}
+.gc-toast .bb.m19{animation:gcBub 1.4s ease-out 2.63s both}
+.gc-toast .bb.m20{animation:gcBub 1.4s ease-out 1.94s both}
+.gc-toast .bb.m21{animation:gcBub 1.4s ease-out 2.29s both}
+.gc-toast .bb.m22{animation:gcBub 1.4s ease-out 2.81s both}
+.gc-toast .bb.m23{animation:gcBub 1.4s ease-out 2.76s both}
+.gc-toast .bb.m24{animation:gcBub 1.4s ease-out 2.91s both}
+.gc-toast .bb.m25{animation:gcBub 1.4s ease-out 2.28s both}
+.gc-toast .bb.m26{animation:gcBub 1.4s ease-out 2.29s both}
+.gc-toast .bb.m27{animation:gcBub 1.4s ease-out 2.81s both}
+.gc-toast .bb.m28{animation:gcBub 1.4s ease-out 2.99s both}
+.gc-toast .bb.m29{animation:gcBub 1.4s ease-out 2.36s both}
+.gc-toast .bb.m30{animation:gcBub 1.4s ease-out 2.97s both}
+.gc-toast .bb.m31{animation:gcBub 1.4s ease-out 2.08s both}
+.gc-toast .bb.m32{animation:gcBub 1.4s ease-out 2.26s both}
+.gc-toast .bb.m33{animation:gcBub 1.4s ease-out 2.96s both}
+
+</style>
+
+<g class="left">
+    <path class="pale" d="M66 116 h52 l-9 62 a17 17 0 0 1 -34 0 Z"/>
+    <path class="a" opacity=".3" d="M72 150 h40 l-6 28 a13 13 0 0 1 -28 0 Z"/>
+    <path class="ln" stroke-width="2.2" d="M66 116 h52 l-9 62 a17 17 0 0 1 -34 0 Z"/>
+    <path class="ln" stroke-width="2.2" d="M92 194 v34"/>
+    <path class="ln" stroke-width="2.2" d="M73 234 h38"/>
+    <path class="ln" stroke-width="1.3" opacity=".4" d="M75 124 l5 34"/></g>
+<g class="right">
+    <path class="pale" d="M122 116 h52 l-9 62 a17 17 0 0 1 -34 0 Z"/>
+    <path class="a" opacity=".3" d="M128 150 h40 l-6 28 a13 13 0 0 1 -28 0 Z"/>
+    <path class="ln" stroke-width="2.2" d="M122 116 h52 l-9 62 a17 17 0 0 1 -34 0 Z"/>
+    <path class="ln" stroke-width="2.2" d="M148 194 v34"/>
+    <path class="ln" stroke-width="2.2" d="M129 234 h38"/>
+    <path class="ln" stroke-width="1.3" opacity=".4" d="M131 124 l5 34"/></g>
+<g class="bubbles"><circle class="bb m0" cx="106.64" cy="169.58" r="1.55" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m1" cx="143.5" cy="166.83" r="2.67" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m2" cx="103.89" cy="174.54" r="2.99" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m3" cx="138.51" cy="174.49" r="2.79" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m4" cx="105.67" cy="167.31" r="2.32" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m5" cx="136.1" cy="172.74" r="2.15" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m6" cx="80.98" cy="158.53" r="1.88" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m7" cx="143.27" cy="153.33" r="2.52" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m8" cx="86.98" cy="162.19" r="1.94" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m9" cx="151.3" cy="176.99" r="2.62" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m10" cx="83.87" cy="173.98" r="1.46" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m11" cx="159.73" cy="176.16" r="1.63" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m12" cx="105.96" cy="166.22" r="1.4" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m13" cx="137.69" cy="163.82" r="2.27" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m14" cx="82.83" cy="173.29" r="1.54" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m15" cx="151.65" cy="152.25" r="2.28" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m16" cx="95.43" cy="169.19" r="2.64" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m17" cx="137.51" cy="164.03" r="1.85" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m18" cx="86.14" cy="166.1" r="2" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m19" cx="149.75" cy="156.2" r="2.05" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m20" cx="86.53" cy="169.22" r="1.87" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m21" cx="154.25" cy="152.48" r="2.6" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m22" cx="91.02" cy="178.76" r="2.04" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m23" cx="142.61" cy="159.61" r="2.36" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m24" cx="89.18" cy="156.59" r="1.39" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m25" cx="158.82" cy="179.67" r="1.29" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m26" cx="94.4" cy="154.78" r="2.23" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m27" cx="155.2" cy="160.82" r="1.28" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m28" cx="96.74" cy="182.97" r="1.7" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m29" cx="141.77" cy="155.97" r="2.58" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m30" cx="84.59" cy="157.18" r="1.68" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m31" cx="135.34" cy="185.24" r="1.83" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m32" cx="96.45" cy="165.53" r="2.08" fill="var(--accent,#9a7b28)" opacity=".75"/><circle class="bb m33" cx="142.53" cy="175.06" r="2.73" fill="var(--accent,#9a7b28)" opacity=".75"/></g>
+<g class="spark">
+  <g class="sp s0"><path class="as" stroke-width="2.2" d="M120 79 v42 M99 100 h42 M105.3 85.3 l29.4 29.4 M134.7 85.3 l-29.4 29.4"/></g><g class="sp s1"><path class="as" stroke-width="2.2" d="M100 73 v26 M87 86 h26 M90.9 76.9 l18.2 18.2 M109.1 76.9 l-18.2 18.2"/></g><g class="sp s2"><path class="as" stroke-width="2.2" d="M142 75 v30 M127 90 h30 M131.5 79.5 l21 21 M152.5 79.5 l-21 21"/></g>
+</g>
+</svg>

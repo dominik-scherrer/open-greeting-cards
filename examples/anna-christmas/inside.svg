@@ -1,0 +1,73 @@
+<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" class="gc-snowman" role="img" aria-label="A snowman assembling itself and tipping its hat">
+  <style>
+    .gc-snowman { color: #2c2723; }
+    .gc-snowman .p { transform-box: fill-box; transform-origin: 50% 80%; }
+    .gc-snowman .ln { fill: none; stroke: currentColor; stroke-width: 2.2;
+                      stroke-linecap: round; stroke-linejoin: round; }
+    .gc-snowman .sld { fill: currentColor; }
+
+    @keyframes gcPop  { from { transform: scale(.2); opacity: 0; }
+                        70%  { transform: scale(1.06); opacity: 1; }
+                        to   { transform: scale(1); opacity: 1; } }
+    @keyframes gcFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes gcDrop { from { transform: translateY(-46px) rotate(-14deg); opacity: 0; }
+                        72%  { transform: translateY(3px) rotate(2deg); opacity: 1; }
+                        to   { transform: translateY(0) rotate(0deg); opacity: 1; } }
+    @keyframes gcTip  { 0%, 100% { transform: rotate(0) translateY(0); }
+                        35%      { transform: rotate(-16deg) translateY(-7px); }
+                        70%      { transform: rotate(-16deg) translateY(-7px); } }
+    @keyframes gcDraw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+    @keyframes gcFall { from { transform: translateY(-40px); opacity: 0; }
+                        20%  { opacity: .85; }
+                        to   { transform: translateY(0); opacity: .85; } }
+
+    .gc-snowman .b1   { animation: gcPop .52s cubic-bezier(.2,1.4,.4,1) .10s both; }
+    .gc-snowman .b2   { animation: gcPop .52s cubic-bezier(.2,1.4,.4,1) .34s both; }
+    .gc-snowman .b3   { animation: gcPop .52s cubic-bezier(.2,1.4,.4,1) .58s both; }
+    .gc-snowman .arms { stroke-dasharray: 120; animation: gcDraw .7s ease-out .9s both; }
+    .gc-snowman .face { animation: gcFade .4s ease-out 1.25s both; }
+    .gc-snowman .hat  { transform-box: fill-box; transform-origin: 50% 100%;
+                        animation: gcDrop .7s cubic-bezier(.25,1.1,.4,1) 1.55s both,
+                                   gcTip 1.1s ease-in-out 2.5s 1 both; }
+    .gc-snowman .fl   { animation: gcFall 1.4s ease-in both; }
+    .gc-snowman .f1 { animation-delay: 2.0s } .gc-snowman .f2 { animation-delay: 2.25s }
+    .gc-snowman .f3 { animation-delay: 2.5s } .gc-snowman .f4 { animation-delay: 2.15s }
+    .gc-snowman .f5 { animation-delay: 2.65s } .gc-snowman .f6 { animation-delay: 2.4s }
+  </style>
+
+  <g class="ln" opacity=".45"><path d="M18 190 h164"/></g>
+
+  <circle class="p b1 ln" cx="100" cy="152" r="34"/>
+  <circle class="p b2 ln" cx="100" cy="103" r="25"/>
+  <circle class="p b3 ln" cx="100" cy="66"  r="18"/>
+
+  <g class="arms ln">
+    <path d="M76 96 L44 78 M52 82 L46 70 M52 82 L40 82"/>
+    <path d="M124 96 L156 80 M148 83 L154 71 M148 83 L160 83"/>
+  </g>
+
+  <g class="face">
+    <circle class="sld" cx="94" cy="62" r="2.4"/>
+    <circle class="sld" cx="107" cy="62" r="2.4"/>
+    <path d="M100 68 L118 72 L100 76 Z" fill="var(--accent, #b03a2e)"/>
+    <g class="sld">
+      <circle cx="100" cy="96" r="2.6"/><circle cx="100" cy="108" r="2.6"/>
+      <circle cx="100" cy="146" r="3"/><circle cx="100" cy="160" r="3"/>
+    </g>
+  </g>
+
+  <g class="hat">
+    <rect x="82" y="26" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M70 50 h60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M82 42 h36" fill="none" stroke="var(--accent, #b03a2e)" stroke-width="3.4"/>
+  </g>
+
+  <g fill="currentColor" opacity=".85">
+    <circle class="fl f1" cx="34"  cy="52"  r="2.4"/>
+    <circle class="fl f2" cx="168" cy="40"  r="2"/>
+    <circle class="fl f3" cx="52"  cy="112" r="1.8"/>
+    <circle class="fl f4" cx="152" cy="126" r="2.4"/>
+    <circle class="fl f5" cx="26"  cy="150" r="2"/>
+    <circle class="fl f6" cx="176" cy="96"  r="1.8"/>
+  </g>
+</svg>

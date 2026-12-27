@@ -1,0 +1,82 @@
+<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" class="gc-balloons" role="img" aria-label="A bunch of balloons drifting up">
+<style>
+.gc-balloons{color:#2c2723}
+.gc-balloons .ln{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.gc-balloons .a{fill:var(--accent,#b4472f)}
+.gc-balloons .as{stroke:var(--accent,#b4472f);fill:none;stroke-linecap:round}
+.gc-balloons .pale{fill:#efe6d6}
+.gc-balloons .mid{fill:#ded1ba}
+
+@keyframes gcFloat{from{transform:translateY(120px) rotate(-6deg);opacity:0}
+  30%{opacity:1}
+  72%{transform:translateY(-9px) rotate(2deg)}
+  to{transform:translateY(0) rotate(0);opacity:1}}
+.gc-balloons .bl{transform-box:fill-box;transform-origin:50% 50%}
+
+.gc-balloons .bl.b0{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.1s both}
+.gc-balloons .bl.b1{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.23s both}
+.gc-balloons .bl.b2{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.36s both}
+.gc-balloons .bl.b3{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.49s both}
+.gc-balloons .bl.b4{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.62s both}
+.gc-balloons .bl.b5{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.75s both}
+.gc-balloons .bl.b6{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 0.88s both}
+.gc-balloons .bl.b7{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 1.01s both}
+.gc-balloons .bl.b8{animation:gcFloat .95s cubic-bezier(.25,.9,.3,1) 1.14s both}
+
+</style>
+<g class="bl b0">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M70 120.03 c 8 28 -8 52 4.6 96"/>
+      <ellipse class="a" cx="70" cy="86" rx="24.19" ry="29.03"/>
+      <ellipse class="ln" stroke-width="1.8" cx="70" cy="86" rx="24.19" ry="29.03"/>
+      <path class="pale" opacity=".65" d="M59.11 75.84 a 7.26 8.13 0 0 1 7.26 -5.22"/>
+      <path class="ln" stroke-width="1.5" d="M66 115.03 l4 5 l4 -5 Z"/>
+    </g><g class="bl b1">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M120 93.38 c 8 28 -8 52 0.2 96"/>
+      <ellipse class="mid" cx="120" cy="62" rx="21.99" ry="26.38"/>
+      <ellipse class="ln" stroke-width="1.8" cx="120" cy="62" rx="21.99" ry="26.38"/>
+      <path class="pale" opacity=".65" d="M110.11 52.77 a 6.6 7.39 0 0 1 6.6 -4.75"/>
+      <path class="ln" stroke-width="1.5" d="M116 88.38 l4 5 l4 -5 Z"/>
+    </g><g class="bl b2">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M170 121.23 c 8 28 -8 52 -2.4 96"/>
+      <ellipse class="mid" cx="170" cy="90" rx="21.86" ry="26.23"/>
+      <ellipse class="ln" stroke-width="1.8" cx="170" cy="90" rx="21.86" ry="26.23"/>
+      <path class="pale" opacity=".65" d="M160.16 80.82 a 6.56 7.34 0 0 1 6.56 -4.72"/>
+      <path class="ln" stroke-width="1.5" d="M166 116.23 l4 5 l4 -5 Z"/>
+    </g><g class="bl b3">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M46 158.12 c 8 28 -8 52 0.06 96"/>
+      <ellipse class="a" cx="46" cy="126" rx="22.6" ry="27.12"/>
+      <ellipse class="ln" stroke-width="1.8" cx="46" cy="126" rx="22.6" ry="27.12"/>
+      <path class="pale" opacity=".65" d="M35.83 116.51 a 6.78 7.59 0 0 1 6.78 -4.88"/>
+      <path class="ln" stroke-width="1.5" d="M42 153.12 l4 5 l4 -5 Z"/>
+    </g><g class="bl b4">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M196 162.32 c 8 28 -8 52 -1.02 96"/>
+      <ellipse class="mid" cx="196" cy="132" rx="21.1" ry="25.32"/>
+      <ellipse class="ln" stroke-width="1.8" cx="196" cy="132" rx="21.1" ry="25.32"/>
+      <path class="pale" opacity=".65" d="M186.51 123.14 a 6.33 7.09 0 0 1 6.33 -4.56"/>
+      <path class="ln" stroke-width="1.5" d="M192 157.32 l4 5 l4 -5 Z"/>
+    </g><g class="bl b5">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M96 145.69 c 8 28 -8 52 8.26 96"/>
+      <ellipse class="mid" cx="96" cy="116" rx="20.57" ry="24.69"/>
+      <ellipse class="ln" stroke-width="1.8" cx="96" cy="116" rx="20.57" ry="24.69"/>
+      <path class="pale" opacity=".65" d="M86.74 107.36 a 6.17 6.91 0 0 1 6.17 -4.44"/>
+      <path class="ln" stroke-width="1.5" d="M92 140.69 l4 5 l4 -5 Z"/>
+    </g><g class="bl b6">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M146 147.39 c 8 28 -8 52 1.17 96"/>
+      <ellipse class="a" cx="146" cy="116" rx="21.99" ry="26.39"/>
+      <ellipse class="ln" stroke-width="1.8" cx="146" cy="116" rx="21.99" ry="26.39"/>
+      <path class="pale" opacity=".65" d="M136.1 106.76 a 6.6 7.39 0 0 1 6.6 -4.75"/>
+      <path class="ln" stroke-width="1.5" d="M142 142.39 l4 5 l4 -5 Z"/>
+    </g><g class="bl b7">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M74 191.5 c 8 28 -8 52 3.66 96"/>
+      <ellipse class="mid" cx="74" cy="158" rx="23.75" ry="28.5"/>
+      <ellipse class="ln" stroke-width="1.8" cx="74" cy="158" rx="23.75" ry="28.5"/>
+      <path class="pale" opacity=".65" d="M63.31 148.02 a 7.13 7.98 0 0 1 7.13 -5.13"/>
+      <path class="ln" stroke-width="1.5" d="M70 186.5 l4 5 l4 -5 Z"/>
+    </g><g class="bl b8">
+      <path class="ln" stroke-width="1.4" opacity=".6" d="M166 193.84 c 8 28 -8 52 2.1 96"/>
+      <ellipse class="mid" cx="166" cy="162" rx="22.37" ry="26.84"/>
+      <ellipse class="ln" stroke-width="1.8" cx="166" cy="162" rx="22.37" ry="26.84"/>
+      <path class="pale" opacity=".65" d="M155.93 152.61 a 6.71 7.52 0 0 1 6.71 -4.83"/>
+      <path class="ln" stroke-width="1.5" d="M162 188.84 l4 5 l4 -5 Z"/>
+    </g>
+</svg>

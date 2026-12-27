@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-occasion="{{OCCASION}}" data-front="{{FRONT_KIND}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You've got a card</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1a17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../engine.css">
+</head>
+<body data-card="{{CARD_ID}}" data-rotation="{{ROTATION}}">
+
+<main class="stage" id="stage" aria-label="A greeting card">
+  <div class="fit" id="fit">
+    <div class="scene" id="scene">
+
+      <!-- envelope: the address side, facing us until the envelope is turned over -->
+      <div class="layer env-front" id="envFront">
+        <svg viewBox="0 0 162 224" aria-hidden="true">
+          <rect class="env-paper" x=".5" y=".5" width="161" height="223" rx="5"/>
+        </svg>
+        <div class="env-stamp" aria-hidden="true">
+          <div class="env-stamp-in">{{MOTIF}}</div>
+        </div>
+        <svg class="env-postmark" viewBox="0 0 70 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="14"/><circle cx="17" cy="17" r="9.5"/>
+          <path d="M33 8 q4 -3 8 0 t8 0 t8 0 t8 0 M34 14 q4 -3 8 0 t8 0 t8 0 t8 0 M34 20 q4 -3 8 0 t8 0 t8 0 t8 0 M33 26 q4 -3 8 0 t8 0 t8 0 t8 0"/>
+        </svg>
+        <div class="env-to"><span class="env-name">{{ENVELOPE_NAME}}</span></div>
+      </div>
+
+      <!-- envelope: the inside, seen only once the card has left it -->
+      <div class="layer env-back" id="envBack">
+        <svg viewBox="0 0 162 224" aria-hidden="true">
+          <rect class="env-paper2" x=".5" y=".5" width="161" height="223" rx="5"/>
+        </svg>
+      </div>
+
+      <!-- the card -->
+      <div class="layer cardwrap" id="cardwrap">
+        <div class="card">
+          <div class="leaf leaf-b">
+            <div class="face face-inside-right">
+              <div class="inside-text">
+                <div class="msg" id="msg">{{MESSAGE}}</div>
+                <div class="sig">{{SIGNATURE}}</div>
+              </div>
+            </div>
+            <div class="face face-back">
+              <div class="back-inner">made for you · {{YEAR}}</div>
+            </div>
+          </div>
+          <div class="leaf leaf-f" id="cover" tabindex="-1">
+            <div class="face face-front">
+              {{FRONT_DRAWING}}
+              <div class="front-inner">
+                <div class="front-text">{{FRONT_TEXT}}</div>
+                {{MOTIF}}
+                <div class="front-rule"></div>
+                <div class="front-to">for</div>
+                <div class="front-name">{{NAME}}</div>
+              </div>
+              <div class="front-occ">{{OCCASION_LABEL}}</div>
+            </div>
+            <div class="face face-inside-left">
+              <div class="inside-art" id="artMount">{{INSIDE}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- envelope: the full face, in front of the card — nothing shows through -->
+      <div class="layer env-pocket" id="envPocket">
+        <svg viewBox="0 0 162 224" aria-hidden="true">
+          <rect class="env-paper" x=".5" y=".5" width="161" height="223" rx="5"/>
+          <path class="env-line" d="M1 5 L79 114 L1 219"/>
+          <path class="env-line" d="M161 5 L83 114 L161 219"/>
+          <path class="env-line" d="M4 220 L81 128 L158 220"/>
+        </svg>
+      </div>
+      <div class="layer env-flap" id="envFlap">
+        <div class="env-flap-rot" id="envFlapRot">
+          <svg viewBox="0 0 162 224" aria-hidden="true">
+            <path class="env-paper2" d="M5 1 H157 a5 5 0 0 1 4 5 L83 114 a3 3 0 0 1 -4 0 L1 6 a5 5 0 0 1 4 -5 Z"/>
+            <path class="env-line"   d="M5 1 H157 a5 5 0 0 1 4 5 L83 114 a3 3 0 0 1 -4 0 L1 6 a5 5 0 0 1 4 -5 Z"/>
+            <circle class="env-seal" cx="81" cy="110" r="9"/>
+            <circle class="env-seal-in" cx="81" cy="110" r="5.4"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="hint" id="hint">
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>
+    </svg>
+    <span id="hintText">drag to open</span>
+  </p>
+</main>
+
+<!-- only for someone who has opened this card on this device before (ADR-0036) -->
+<button class="btn skip" id="skip" type="button" hidden>Skip to the card</button>
+
+<section class="reading" id="reading" hidden aria-label="Your card">
+  <div class="sheet">
+    <div class="r-art" id="readArt"></div>
+    <hr class="r-rule">
+    <p class="r-msg" id="readMsg"></p>
+    <p class="r-sig" id="readSig"></p>
+  </div>
+</section>
+
+<nav class="controls" id="controls" aria-label="Card actions">
+  <div class="dl">
+    <button class="btn btn-primary" id="dl" type="button" aria-expanded="false" aria-controls="dlMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      Download card
+    </button>
+    <div class="dl-menu" id="dlMenu" hidden>
+      <a id="dlDigital" href="card.pdf?format=digital" download="card.pdf">PDF (digital)<small>to look at on a screen</small></a>
+      <a id="dlPrint" href="card.pdf" download="card.pdf">PDF (print)<small>A4, folds into a card</small></a>
+    </div>
+  </div>
+  <button class="btn" id="again" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+    </svg>
+    Watch again
+  </button>
+  <button class="btn btn-icon" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6" id="wave1"/>
+    </svg>
+  </button>
+</nav>
+
+{{LOTTIE_SCRIPT}}
+<script src="../../engine.js"></script>
+</body>
+</html>
